@@ -1,1 +1,1 @@
-window.UVERSE_CONFIG={"baseUrl": "https://gameflix84-code.github.io/uverse", "catalogUrl": "https://gameflix84-code.github.io/uverse/catalog.json", "siteUrl": "https://gameflix84-code.github.io/uverse/"};
+window.UVERSE_CONFIG={"baseUrl": "https://uverse-apps.github.io", "catalogUrl": "https://uverse-apps.github.io/catalog.json", "siteUrl": "https://uverse-apps.github.io/"};
