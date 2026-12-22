@@ -508,6 +508,7 @@ function ripple(el,e){if(!el.classList.contains("btn"))return;const r=el.getBoun
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-act],[data-open],[data-cat],[data-dot],[data-url],[data-perm],[data-close],[data-self],[data-uninstall],[data-share],[data-pwa],[data-sound],[data-find],[data-home],[data-copy],[data-dl],[data-get]");
   if(!el)return;const d=el.dataset;ripple(el,e);
+  if(d.url&&el.tagName==="A"){SND.tap();if(HUB){e.preventDefault();HUB.open(d.url)}return}  // Web: normaler Link in neuem Tab
   if(d.dl!==undefined||d.get!==undefined){SND.get();toast(t("started"));if(d.dl!==undefined)setTimeout(()=>close(true),400);return}  // Download läuft normal
   e.preventDefault();
   if(d.act!==undefined){e.stopPropagation();const a=S.catalog.apps.find(z=>z.id===d.id);return a&&act(a,d.act,el)}
