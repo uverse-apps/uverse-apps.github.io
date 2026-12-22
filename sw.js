@@ -1,5 +1,5 @@
 // U-Verse Service Worker: Oberfläche offline verfügbar, Katalog immer frisch, APKs nie im Cache.
-const CACHE = "uverse-shell-v2";
+const CACHE = "uverse-shell-v3";
 const SHELL = ["./", "index.html", "config.js", "catalog.js", "icon.png", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
