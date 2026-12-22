@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "welcome": {
     "de": {
       "title": "Willkommen im U-Verse",
@@ -20,6 +20,30 @@
   },
   "apps": [
     {
+      "id": "u-guess",
+      "package": "com.uguess.app",
+      "name": "U-Guess",
+      "tagline": {
+        "de": "Ratespiele für die Fahrt – zu zweit gegen die Zeit",
+        "en": "Guessing games for the road – two players against the clock"
+      },
+      "category": {
+        "de": "Spiele",
+        "en": "Games"
+      },
+      "description": {
+        "de": "Spiele für den Roadtrip: Erklär Begriffe, ohne die verbotenen Wörter zu sagen – dein Beifahrer muss raten, bevor die Zeit abläuft.",
+        "en": "Games for your road trip: explain words without saying the forbidden ones – your co-driver has to guess before time runs out."
+      },
+      "badge": "neu",
+      "versionCode": 4,
+      "versionName": "1.3",
+      "apk": "apks/u-guess-1.3.apk",
+      "sha256": "840fc6012a60410dd88d45de513d8bc46fd7df227ce369967ea2bffa255d7ed6",
+      "size": 896376,
+      "featured": true
+    },
+    {
       "id": "u-tour",
       "package": "de.utour.app",
       "featured": true,
@@ -37,16 +61,16 @@
         "de": "Entdecke deine Umgebung neu – auf ruhigen Wegen statt auf der Hauptstraße. U-Tour plant Zufallstouren ab deinem Standort, erzählt an Sehenswürdigkeiten kurze Geschichten und navigiert dich mit Roller, Rad, E-Scooter, Motorrad, Auto oder zu Fuß. Kostenlos, ohne Werbung, ohne Konto.",
         "en": "Rediscover your area on quiet roads instead of main streets. U-Tour plans random round trips from your location, tells short stories at sights and guides you by scooter, bike, e-scooter, motorbike, car or on foot. Free, no ads, no account."
       },
-      "versionCode": 1,
-      "versionName": "1.0",
-      "apk": "",
-      "sha256": "",
-      "size": 0,
-      "icon": ""
+      "versionCode": 4,
+      "versionName": "1.2",
+      "apk": "apks/u-tour-1.2.apk",
+      "sha256": "d7aeb36c4b3f9cb84b7792500d3ad8f3e1491fdc9a33c1a6ae89440f777d83cc",
+      "size": 1150688,
+      "icon": "icons/u-tour.png"
     },
     {
       "id": "u-note",
-      "package": "",
+      "package": "de.hold.app",
       "featured": true,
       "name": "U-Note",
       "tagline": {
@@ -61,16 +85,16 @@
         "de": "Halte den Bildschirm gedrückt, sprich – und dein Gedanke klebt als handgeschriebener Zettel an deiner Tafel. To-dos, Notizen und Termine, dazu ein Tafelstift zum Zeichnen. Minimalistisch und butterweich animiert.",
         "en": "Press and hold, speak – and your thought sticks to your board as a handwritten note. To-dos, notes and events, plus a chalk pen for drawing. Minimal and buttery smooth."
       },
-      "versionCode": 1,
-      "versionName": "",
-      "apk": "",
-      "sha256": "",
-      "size": 0,
-      "icon": ""
+      "versionCode": 15,
+      "versionName": "15.0",
+      "apk": "apks/u-note-15.0.apk",
+      "sha256": "661b8803a05c27f07832cc0654c8130bd8376b23af2d132170c66504ed1c9262",
+      "size": 530411,
+      "icon": "icons/u-note.png"
     },
     {
       "id": "u-radio",
-      "package": "com.lavaradio.app",
+      "package": "com.doubleu.uradio",
       "name": "U-Radio",
       "tagline": {
         "de": "Tausende Radiosender – tipp auf den Globus",
@@ -84,16 +108,16 @@
         "de": "Dreh den Globus, tipp auf einen Punkt und hör, was gerade in Lagos, Lima oder Reykjavík läuft. Kein Konto, keine Werbung.",
         "en": "Spin the globe, tap a dot and hear what's playing in Lagos, Lima or Reykjavík. No account, no ads."
       },
-      "versionCode": 1,
-      "versionName": "",
-      "apk": "",
-      "sha256": "",
-      "size": 0,
-      "icon": ""
+      "versionCode": 4,
+      "versionName": "1.3",
+      "apk": "apks/u-radio-1.3.apk",
+      "sha256": "366f1391af0c89920c7f6da760927db1e70bccfc9bed2b712b1a02dabefdf89b",
+      "size": 8330679,
+      "icon": "icons/u-radio.png"
     },
     {
       "id": "u-go",
-      "package": "",
+      "package": "de.emo.app",
       "featured": true,
       "name": "U-go",
       "tagline": {
@@ -108,16 +132,16 @@
         "de": "Zwei leuchtende Pixel-Augen, eine eigene Persönlichkeit und eine Stimme: Hugo redet mit dir wie ein Freund und erledigt Dinge auf deinem Handy – Termine, Wecker, Notizen, Nachrichten, Routen und mehr.",
         "en": "Two glowing pixel eyes, a personality and a voice: Hugo talks to you like a friend and gets things done on your phone – events, alarms, notes, messages, routes and more."
       },
-      "versionCode": 1,
-      "versionName": "",
-      "apk": "",
-      "sha256": "",
-      "size": 0,
-      "icon": ""
+      "versionCode": 20,
+      "versionName": "2.3",
+      "apk": "apks/u-go-2.3.apk",
+      "sha256": "73244bb137c9300349e19d2a3202c4cc84ff6dcfb71dd522032c6127fc2dcfff",
+      "size": 174648,
+      "icon": "icons/u-go.png"
     },
     {
       "id": "u-pet",
-      "package": "",
+      "package": "de.leuchtturmwiese",
       "name": "U-Pet",
       "tagline": {
         "de": "Dein Haustier auf dem Startbildschirm",
@@ -131,12 +155,36 @@
         "de": "Ein lebendiges Live-Wallpaper: Pflege dein Tier, spiel mit ihm Minispiele und schau zu, wie es seine kleine Welt erkundet.",
         "en": "A living wallpaper: care for your pet, play mini games together and watch it explore its little world."
       },
-      "versionCode": 1,
-      "versionName": "",
-      "apk": "",
-      "sha256": "",
-      "size": 0,
-      "icon": ""
+      "versionCode": 170,
+      "versionName": "1.7",
+      "apk": "apks/u-pet-1.7.apk",
+      "sha256": "3c9a895fa57e24a3863a4c8d05cadf43d5abffc4f9ce87cfdef68f1df1cff2c5",
+      "size": 754358,
+      "icon": "icons/u-pet.png"
+    },
+    {
+      "id": "u-plant",
+      "package": "de.anker.app",
+      "name": "U-plant",
+      "tagline": {
+        "de": "Ein ruhiger Ort, wenn die Gedanken kreisen",
+        "en": "A calm place when your thoughts keep spinning"
+      },
+      "category": {
+        "de": "Wohlbefinden",
+        "en": "Wellbeing"
+      },
+      "description": {
+        "de": "Eine kleine Naturwelt mit Übungen, die helfen können, aus dem Gedankenkarussell auszusteigen und durchzuatmen.\n\nU-plant ersetzt keine ärztliche oder psychotherapeutische Hilfe. In einer Krise wende dich an die Telefonseelsorge (0800 111 0 111) oder den Notruf 112.",
+        "en": "A small nature world with exercises that can help you step off the thought carousel and breathe.\n\nU-plant is not a substitute for professional help. In a crisis, contact your local emergency number."
+      },
+      "badge": "neu",
+      "icon": "icons/u-plant.png",
+      "versionCode": 9,
+      "versionName": "9.0",
+      "apk": "apks/u-plant-9.0.apk",
+      "sha256": "0830c98c6faea48071052f8bd02445efa39cd73701607c8bffafb4ceed67aede",
+      "size": 505753
     }
   ],
   "channels": [
