@@ -12,11 +12,11 @@
     }
   },
   "hub": {
-    "versionCode": 3,
-    "versionName": "1.2",
+    "versionCode": 4,
+    "versionName": "1.3",
     "apk": "U-Verse.apk",
-    "sha256": "2c730271a6bbc45e21c6775fabf78afd898cc6856d55f3cd05ba9a1373f6afac",
-    "size": 57307
+    "sha256": "df2478354924448e0931a48ea6ab58515edd628ed2f76c55c999de929014c83b",
+    "size": 58923
   },
   "apps": [
     {
@@ -41,7 +41,8 @@
       "apk": "apks/u-guess-1.3.apk",
       "sha256": "840fc6012a60410dd88d45de513d8bc46fd7df227ce369967ea2bffa255d7ed6",
       "size": 896376,
-      "featured": true
+      "featured": true,
+      "icon": "icons/u-guess.png"
     },
     {
       "id": "u-tour",

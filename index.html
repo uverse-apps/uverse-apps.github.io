@@ -16,12 +16,12 @@
 <style>
 :root{
   --bg:#F7F6F2; --fg:#121211; --muted:#86857F; --line:#E6E5DF; --soft:#EEEDE7; --card:#FFFFFF;
-  --accent:#FF6B3D; --btn:#121211; --btnfg:#F7F6F2; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --accent:#FF6B3D; --bg0:#FFFFFF; --bg1:#FFF1E8; --bg2:#FFD9C4; --sq0:rgba(255,140,90,.05); --sq1:rgba(255,107,61,.26); --btn:#121211; --btnfg:#F7F6F2; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
   --shadow2:0 30px 80px rgba(0,0,0,.18); --ease:cubic-bezier(.2,.9,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0D0D0C; --fg:#F2F1EB; --muted:#8C8B84; --line:#22221F; --soft:#191917; --card:#151513;
-  --btn:#F2F1EB; --btnfg:#0D0D0C; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --shadow2:0 30px 80px rgba(0,0,0,.6);
+  --btn:#F2F1EB; --btnfg:#0D0D0C; --bg0:#0D0D0C; --bg1:#140F0C; --bg2:#2A160D; --sq0:rgba(255,107,61,.02); --sq1:rgba(255,107,61,.16); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --shadow2:0 30px 80px rgba(0,0,0,.6);
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -171,6 +171,43 @@ ol.steps li{margin:10px 0}
   .shots img{height:280px}
 }
 
+
+/* ---------- Hintergrund: schwebende Rauten */
+body{background:transparent}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:linear-gradient(160deg,var(--bg0) 0%,var(--bg0) 28%,var(--bg1) 72%,var(--bg2) 100%)}
+.bg i{position:absolute;display:block;transform:rotate(45deg);border-radius:6%;
+  background:linear-gradient(135deg,var(--sq0),var(--sq1));animation:drift var(--d,28s) ease-in-out infinite alternate}
+.bg i:nth-child(1){width:38vmax;height:38vmax;left:-14vmax;top:18vh;--d:34s}
+.bg i:nth-child(2){width:22vmax;height:22vmax;left:-6vmax;top:52vh;opacity:.8;--d:26s}
+.bg i:nth-child(3){width:30vmax;height:30vmax;left:46vw;top:-16vmax;opacity:.7;--d:30s}
+.bg i:nth-child(4){width:16vmax;height:16vmax;right:6vw;top:14vh;opacity:.9;--d:22s}
+.bg i:nth-child(5){width:12vmax;height:12vmax;right:1vw;top:26vh;opacity:.7;--d:24s}
+.bg i:nth-child(6){width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax;--d:36s}
+.bg i:nth-child(7){width:26vmax;height:26vmax;left:16vw;bottom:-16vmax;opacity:.85;--d:29s}
+.bg i:nth-child(8){width:20vmax;height:20vmax;left:34vw;bottom:-6vmax;opacity:.6;--d:25s}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 18% 8%,var(--bg0) 0%,transparent 70%)}
+@keyframes drift{from{transform:translate(0,0) rotate(45deg)}to{transform:translate(2.2vmax,-1.6vmax) rotate(45deg)}}
+.bg i:nth-child(even){animation-direction:alternate-reverse}
+
+/* ---------- Unterstützen & Partner */
+.links{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.links{grid-template-columns:1fr}}
+.lbox{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.lbox h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lbox p{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
+.lrow{display:flex;flex-wrap:wrap;gap:10px}
+.lk{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 8px;border-radius:99px;background:var(--soft);font-weight:650;font-size:14.5px;transition:transform .25s var(--spring),background .25s}
+.lk:hover{transform:translateY(-2px)}
+.lk:active{transform:scale(.96)}
+.lk .li{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg)}
+.lk .li svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lk.hot{background:var(--accent);color:#fff}.lk.hot .li{background:#fff;color:var(--accent)}
+.lk small{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.1}
+.lk.hot small{color:rgba(255,255,255,.8)}
+.lk span{line-height:1.15}
+footer{margin-top:28px}
+
 /* ---------- Fuß, Toast */
 footer{margin:70px 0 calc(40px + env(safe-area-inset-bottom));padding-top:24px;border-top:1px solid var(--line);display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:14.5px;font-weight:600;opacity:0;transition:.35s var(--spring);z-index:60;max-width:90%;text-align:center;pointer-events:none}
@@ -181,6 +218,7 @@ footer{margin:70px 0 calc(40px + env(safe-area-inset-bottom));padding-top:24px;b
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header id="hdr"><div class="wrap bar">
   <a class="logo" href="#" data-home><img src="icon.png" alt=""><b>U-Verse</b></a>
   <label class="search" id="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false"></label>
@@ -214,7 +252,7 @@ de:{search:"Apps durchsuchen",featured:"Highlight",all:"Alle Apps",allCat:"Alle"
   homeT:"Als App auf dem Startbildschirm",homeP:"U-Verse im Vollbild öffnen – wie eine eigene App.",homeBtn:"Hinzufügen",
   iosNote:"Auf dem iPhone lassen sich Android-Apps nicht installieren.",
   started:"Download gestartet",selfUpd:"U-Verse {v} ist da",soundOn:"Ton an",soundOff:"Ton aus",
-  privacy:"Datenschutz",imprint:"Impressum",contact:"Kontakt",shareText:"{n} im U-Verse: {u}"},
+  privacy:"Datenschutz",imprint:"Impressum",contact:"Kontakt",shareText:"{n} im U-Verse: {u}",supT:"Unterstützen",supP:"Alle Apps sind kostenlos. Wenn sie dir gefallen, freue ich mich über einen Kaffee.",partT:"Partner",partP:"Musik, Videos und Geschichten aus dem U-Verse."},
 en:{search:"Search apps",featured:"Highlight",all:"All apps",allCat:"All",apps:"{n} apps",app1:"1 app",none:"No app found.",
   install:"Get",update:"Update",open:"Open",soon:"Soon",web:"Web",android:"Android",
   confirm:"Confirm …",installing:"Installing …",version:"Version",size:"Size",cat:"Category",whatsNew:"What's new",
@@ -230,7 +268,7 @@ en:{search:"Search apps",featured:"Highlight",all:"All apps",allCat:"All",apps:"
   homeT:"Add to home screen",homeP:"Open U-Verse full screen – like an app.",homeBtn:"Add",
   iosNote:"Android apps can't be installed on iPhone.",
   started:"Download started",selfUpd:"U-Verse {v} is here",soundOn:"Sound on",soundOff:"Sound off",
-  privacy:"Privacy",imprint:"Imprint",contact:"Contact",shareText:"{n} in the U-Verse: {u}"}
+  privacy:"Privacy",imprint:"Imprint",contact:"Contact",shareText:"{n} in the U-Verse: {u}",supT:"Support",supP:"All apps are free. If you like them, a coffee makes my day.",partT:"Partners",partP:"Music, videos and stories from the U-Verse."}
 };
 const LANG=(navigator.language||"de").slice(0,2)==="de"?"de":"en";
 const t=k=>T[LANG][k]??T.de[k]??k;
@@ -250,6 +288,16 @@ const S={catalog:null,installed:{},status:{},pending:null,self:{},cat:"",q:"",sl
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function absUrl(u){if(!u)return "";if(/^https:\/\//.test(u))return u;return HUB?(CFG.baseUrl||"").replace(/\/$/,"")+"/"+u.replace(/^\//,""):u}
+
+const IC={coffee:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+ play:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ clip:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>'};
+const LINKS={support:[["coffee","Buy Me a Coffee","buymeacoffee.com/jnglez","https://buymeacoffee.com/jnglez",1],["heart","Patreon","Jnglez","https://patreon.com/Jnglez",1]],
+ partners:[["music","Spotify","Jnglez","https://open.spotify.com/artist/4EThi1PHRed3gkfovJCNyd"],["play","YouTube","@Jngles","https://www.youtube.com/@Jngles"],["clip","TikTok","@cg.eden","https://www.tiktok.com/@cg.eden"],["play","YouTube","@gameflixofficial","https://www.youtube.com/@gameflixofficial"]]};
+const lk=([ic,n,sub,u,hot])=>`<a class="lk${hot?" hot":""}" href="${esc(u)}" target="_blank" rel="noopener" data-url="${esc(u)}"><i class="li"><svg viewBox="0 0 24 24">${IC[ic]}</svg></i><span>${esc(n)}<small>${esc(sub)}</small></span></a>`;
+function linksBlock(){return `<section class="links fade"><div class="lbox"><h3>${t("supT")}</h3><p>${t("supP")}</p><div class="lrow">${LINKS.support.map(lk).join("")}</div></div><div class="lbox"><h3>${t("partT")}</h3><p>${t("partP")}</p><div class="lrow">${LINKS.partners.map(lk).join("")}</div></div></section>`}
 function openUrl(u){HUB?HUB.open(u):window.open(u,"_blank","noopener")}
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
 
@@ -396,7 +444,7 @@ function render(){
    <div class="cats">${[["",t("allCat")],...cats.map(c=>[c,c])].map(([v,l])=>`<button class="chip ${S.cat===v?"on":""}" data-cat="${esc(v)}">${esc(l)}</button>`).join("")}</div>
    <div class="sec"><h2>${esc(S.cat||(S.q?`„${S.q}“`:t("all")))}</h2><span>${list.length===1?t("app1"):t("apps").replace("{n}",list.length)}</span></div>
    <div class="grid">${list.map(card).join("")||`<div class="empty">${t("none")}</div>`}</div>
-   <footer><span>© ${new Date().getFullYear()} doubleU</span>${c.imprint?`<a href="${esc(c.imprint)}">${t("imprint")}</a>`:""}${c.privacy?`<a href="${esc(c.privacy)}">${t("privacy")}</a>`:""}${c.email?`<a href="mailto:${esc(c.email)}">${t("contact")}</a>`:""}${HUB&&S.self.versionName?`<span>U-Verse ${esc(S.self.versionName)}</span>`:""}</footer>`;
+   ${linksBlock()}<footer><span>© ${new Date().getFullYear()} doubleU</span>${c.imprint?`<a href="${esc(c.imprint)}">${t("imprint")}</a>`:""}${c.privacy?`<a href="${esc(c.privacy)}">${t("privacy")}</a>`:""}${c.email?`<a href="mailto:${esc(c.email)}">${t("contact")}</a>`:""}${HUB&&S.self.versionName?`<span>U-Verse ${esc(S.self.versionName)}</span>`:""}</footer>`;
   scrollTo(0,y);
   // Karten gestaffelt einblenden (beim ersten Mal und nach Filterwechsel)
   const cards=[...document.querySelectorAll(".card")];
@@ -466,7 +514,7 @@ document.addEventListener("click",e=>{
   if(d.open)return detail(d.open);
   if(d.cat!==undefined){SND.chip();S.cat=d.cat;S.animate=true;render();return}
   if(d.dot!==undefined){showSlide(+d.dot,true);startSlides();return}
-  if(d.url)return openUrl(d.url);
+  if(d.url){SND.tap();return openUrl(d.url)}
   if(d.perm!==undefined)return HUB&&HUB.openInstallSettings();
   if(d.close!==undefined)return close();
   if(d.self!==undefined)return selfUpdate();
@@ -479,7 +527,7 @@ document.addEventListener("click",e=>{
   if(d.copy!==undefined){const u=location.href.split("#")[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{SND.done();toast(t("copied"))},()=>toast(u));return}
 });
 // zarte Klicks beim Überfahren (nur Maus)
-document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const el=e.target.closest(".card,.chip,.btn,.iconbtn,.dots button");if(el&&!el.contains(e.relatedTarget))SND.hover()});
+document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const el=e.target.closest(".card,.chip,.btn,.iconbtn,.dots button,.lk");if(el&&!el.contains(e.relatedTarget))SND.hover()});
 $("#scrim").addEventListener("click",()=>close());
 addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
 let qT;$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value;S.animate=true;render()},160)});
