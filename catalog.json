@@ -12,11 +12,11 @@
     }
   },
   "hub": {
-    "versionCode": 5,
-    "versionName": "1.4",
+    "versionCode": 6,
+    "versionName": "1.5",
     "apk": "U-Verse.apk",
-    "sha256": "15e589a93e052ffdc6ad169ff5f97547237abae5ea745e63613d91d0716fa1bb",
-    "size": 58907
+    "sha256": "5375f58f59cab9878f1e763a60d0305e655a6f5be0d8e496fc7d3b560c6b19e9",
+    "size": 58932
   },
   "apps": [
     {
